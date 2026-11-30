@@ -14,7 +14,7 @@ export const uploadAvatarToCloudinary = (
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
       {
-        folder: "uptime-monitor/avatars",
+        folder: "upcheck/users",
         public_id: userId,
         overwrite: true,
         invalidate: true,
@@ -35,7 +35,7 @@ export const uploadAvatarToCloudinary = (
 };
 
 export const deleteAvatarFromCloudinary = async (userId: string) => {
-  await cloudinary.uploader.destroy(`uptime-monitor/avatars/${userId}`, {
+  await cloudinary.uploader.destroy(`upcheck/users/${userId}`, {
     invalidate: true,
   });
 };
